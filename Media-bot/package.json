@@ -1,0 +1,23 @@
+{
+  "name": "media-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "once": "tsx src/index.ts --once"
+  },
+  "dependencies": {
+    "ag-psd": "^31.0.2",
+    "canvas": "^3.2.3",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "@types/node-cron": "^3.0.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

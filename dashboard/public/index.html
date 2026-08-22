@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Studio</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">AI Studio</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="design">Design Agent</button>
+      <button class="tab" data-tab="digest">AI Daily</button>
+    </nav>
+  </header>
+
+  <main class="app">
+    <!-- DESIGN AGENT PANEL -->
+    <section class="panel active" id="panel-design">
+      <div class="panel-grid">
+        <div class="col-input">
+          <div class="card">
+            <h2>Design Brief</h2>
+            <p class="hint">Upload sponsor logos and event content. AI designs the poster; then move and edit every text/logo layer like a lightweight Canva.</p>
+
+            <label>Format</label>
+            <select id="d-format">
+              <option value="poster" selected>Editable event poster</option>
+              <option value="app">App / product UI mockup</option>
+              <option value="wechat">WeChat cover (公众号封面图)</option>
+            </select>
+
+            <div id="d-poster-size-fields">
+              <label>Poster size</label>
+              <select id="d-poster-size">
+                <option value="1080x1350">Social portrait · 1080×1350</option>
+                <option value="1080x1920">Story / vertical · 1080×1920</option>
+                <option value="1080x1080">Square · 1080×1080</option>
+                <option value="1240x1754">A4 portrait · 1240×1754</option>
+                <option value="1754x1240">A4 landscape · 1754×1240</option>
+                <option value="1920x1080">Landscape screen · 1920×1080</option>
+                <option value="custom">Custom size</option>
+              </select>
+              <div class="row" id="d-custom-size" hidden>
+                <div class="field"><label>Width</label><input id="d-poster-width" type="number" min="512" max="2048" value="1080" /></div>
+                <div class="field"><label>Height</label><input id="d-poster-height" type="number" min="512" max="2048" value="1350" /></div>
+              </div>
+            </div>
+
+            <label>Brief <span class="req">*</span></label>
+            <textarea id="d-brief" rows="3" placeholder="minimalist fintech app onboarding screen"></textarea>
+
+            <div class="row">
+              <div class="field">
+                <label>Headline</label>
+                <input id="d-headline" type="text" placeholder="Welcome to Nova" />
+              </div>
+              <div class="field">
+                <label>CTA</label>
+                <input id="d-cta" type="text" placeholder="Get Started" />
+              </div>
+            </div>
+
+            <label>Subtitle</label>
+            <input id="d-subtitle" type="text" placeholder="Track spending and save smarter" />
+
+            <label>Event content</label>
+            <textarea id="d-event-details" rows="7" placeholder="Date, time, venue, schedule, speakers, ticket information and other content…"></textarea>
+
+            <label>Sponsor logos</label>
+            <input id="d-sponsor-logos" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+            <p class="hint">PNG with a transparent background works best. You can move every logo after generation.</p>
+
+            <label>AI stickers / illustrations</label>
+            <textarea id="d-sticker-prompt" rows="2" placeholder="e.g. futuristic robot illustration holding a trophy, neon code stickers, summer technology icons"></textarea>
+            <div class="row">
+              <div class="field small">
+                <label>Sticker count</label>
+                <input id="d-sticker-count" type="number" min="0" max="4" value="2" />
+              </div>
+              <div class="field"><p class="hint">fal generates them as separate movable image layers. Leave the description blank for none.</p></div>
+            </div>
+
+            <div class="row">
+              <div class="field small">
+                <label>Images <span class="hint">(poster always 1)</span></label>
+                <input id="d-n" type="number" min="1" max="4" value="1" />
+              </div>
+              <div class="field checkbox-field">
+                <label><input id="d-layers" type="checkbox" checked /> Split into editable layers (PSD)</label>
+              </div>
+            </div>
+
+            <button id="d-generate" class="btn-primary">Generate</button>
+          </div>
+
+          <div class="card log-card" id="d-log-card" hidden>
+            <h3><span class="pulse"></span> Live process</h3>
+            <div class="log" id="d-log"></div>
+          </div>
+        </div>
+
+        <div class="col-result">
+          <div class="card result-card" id="d-result-card" hidden>
+            <h2>Result</h2>
+            <div id="d-result"></div>
+          </div>
+          <div class="card" id="d-error-card" hidden>
+            <p class="error-text" id="d-error-text"></p>
+          </div>
+          <div class="card">
+            <h3>History</h3>
+            <div class="history-grid" id="d-history"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI DAILY PANEL -->
+    <section class="panel" id="panel-digest">
+      <div class="panel-grid">
+        <div class="col-input">
+          <div class="card">
+            <h2>Today's AI Daily</h2>
+            <p class="hint">Pulls today's news on your chosen topic via Tavily, renders a structured digest with real vector text, generates an original mascot with fal, and publishes to Instagram if configured.</p>
+
+            <label>Topic</label>
+            <input id="g-topic" type="text" placeholder="AI (default) — or e.g. large language models, robotics, AI agents" />
+
+            <button id="g-generate" class="btn-primary">Generate Today's Digest</button>
+          </div>
+
+          <div class="card log-card" id="g-log-card" hidden>
+            <h3><span class="pulse"></span> Live process</h3>
+            <div class="log" id="g-log"></div>
+          </div>
+        </div>
+
+        <div class="col-result">
+          <div class="card result-card" id="g-result-card" hidden>
+            <h2>Result</h2>
+            <div id="g-result"></div>
+          </div>
+          <div class="card" id="g-error-card" hidden>
+            <p class="error-text" id="g-error-text"></p>
+          </div>
+          <div class="card">
+            <h3>History</h3>
+            <div class="history-grid" id="g-history"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
